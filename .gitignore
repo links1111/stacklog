@@ -1,4 +1,7 @@
 node_modules/
 stacklog
+/myplatform
+*.exe
+/dist/*.zip
 *.db*
 .cache/
