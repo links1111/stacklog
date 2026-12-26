@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -42,7 +43,12 @@ return POSIX path of (choose folder with prompt "选择任务关联目录")
 on error number -128
 return ""
 end try`
-		out, err := exec.CommandContext(r.Context(), "/usr/bin/osascript", "-e", script).Output()
+		cmd := exec.CommandContext(r.Context(), "/usr/bin/osascript", "-e", script)
+		if runtime.GOOS == "windows" {
+			cmd = exec.CommandContext(r.Context(), "powershell.exe", "-NoProfile", "-STA", "-Command",
+				`[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); Add-Type -AssemblyName System.Windows.Forms; $f=New-Object System.Windows.Forms.FolderBrowserDialog; if($f.ShowDialog() -eq 'OK'){[Console]::Write($f.SelectedPath)}`)
+		}
+		out, err := cmd.Output()
 		if err != nil {
 			http.Error(w, "无法打开系统目录选择器，请手动输入路径", 500)
 			return
@@ -59,7 +65,23 @@ end try`
 		return
 	}
 	if req.Action == "open" {
-		if e = exec.Command("/usr/bin/open", "-a", "Visual Studio Code", dir).Run(); e != nil {
+		cmd := exec.Command("/usr/bin/open", "-a", "Visual Studio Code", dir)
+		if runtime.GOOS == "windows" {
+			cmd = exec.Command("Code.exe", dir)
+			for _, base := range []string{filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs"), os.Getenv("ProgramFiles")} {
+				path := filepath.Join(base, "Microsoft VS Code", "Code.exe")
+				if _, err := os.Stat(path); err == nil {
+					cmd = exec.Command(path, dir)
+					break
+				}
+			}
+			if e = cmd.Start(); e == nil {
+				go cmd.Wait()
+			}
+		} else {
+			e = cmd.Run()
+		}
+		if e != nil {
 			http.Error(w, "无法打开 Visual Studio Code，请检查是否已安装", 500)
 			return
 		}
