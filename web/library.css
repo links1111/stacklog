@@ -1,0 +1,135 @@
+.doc-layout {
+  display: grid;
+  grid-template-columns: clamp(210px, 20%, 285px) minmax(0, 1fr);
+  gap: 32px;
+}
+#docnav {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  border-right: 1px solid var(--line);
+  padding: 0 16px 8px 0;
+  height: calc(100dvh - 110px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#docnav h3 {
+  margin: 0;
+  font-size: 17px;
+}
+#docnav .line {
+  gap: 6px;
+}
+#tree .active {
+  background: #e7edff;
+  color: var(--blue);
+}
+#tree button {
+  width: 100%;
+  justify-content: flex-start;
+  border: none;
+}
+#docnav input {
+  width: 100%;
+  font-size: 13px;
+}
+#docnav .line button {
+  width: auto;
+  padding: 6px;
+  min-height: 30px;
+}
+#tree {
+  margin-top: 6px;
+  min-height: 0;
+  overflow: auto;
+}
+#tree button {
+  font-size: 13px;
+  gap: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  height: auto;
+  min-height: 33px;
+}
+.paper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1000px;
+  overflow-wrap: anywhere;
+}
+.paper .line,
+.formatbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.docTitle {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.formatbar {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 7px 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+.formatbar button {
+  padding: 7px;
+  border: none;
+}
+.tiptap {
+  outline: none;
+  min-height: 55vh;
+  padding: 18px 0;
+}
+.tiptap img {
+  display: block;
+  max-width: 100%;
+}
+.tiptap .ProseMirror-selectednode {
+  outline: 2px solid var(--blue);
+}
+#rendered h1,
+#rendered h2 {
+  margin: 22px 0 12px;
+}
+#rendered p {
+  font-size: 16px;
+}
+#rendered img {
+  max-width: 100%;
+}
+#rendered pre {
+  white-space: pre-wrap;
+}
+.manage select {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .doc-layout {
+    display: block;
+  }
+  #docnav {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 12px;
+    margin-bottom: 18px;
+  }
+  #tree {
+    max-height: 190px;
+  }
+}
+.children .record + div + .line:has(#newTask) {
+  margin-top: 12px;
+}
+#dirInput {
+  flex: 1;
+  min-width: 155px;
+}

@@ -1,0 +1,493 @@
+.proj svg {
+  flex: none;
+}
+.knowledge {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 20px;
+}
+.identity {
+  padding: 20px 28px;
+}
+.symbols {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.symbols label {
+  cursor: pointer;
+  margin: 0;
+  padding: 9px;
+  border-radius: 6px;
+}
+.symbols input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.symbols label:has(:checked) {
+  background: #e7eeff;
+  color: var(--blue);
+}
+.identity .actions {
+  justify-content: flex-end;
+}
+.timeline {
+  margin: 20px 0 0 8px;
+  padding-left: 23px;
+  border-left: 2px solid #dce5ff;
+}
+.moment {
+  position: relative;
+  padding: 0 0 20px;
+}
+.moment:before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 4px;
+  background: white;
+  border: 3px solid #7898e5;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.moment:first-child:before {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.moment small {
+  font-variant-numeric: tabular-nums;
+}
+.moment .prose p {
+  margin: 5px 0;
+}
+#live img,
+.reader .prose img {
+  max-height: 340px;
+  max-width: 100%;
+}
+.editor details {
+  margin: 16px 0;
+}
+.editor summary {
+  cursor: pointer;
+}
+.editor .drop {
+  flex-wrap: wrap;
+}
+.editor input[type="file"] {
+  width: 240px;
+}
+.editor select {
+  min-width: 0;
+}
+.editor .line select {
+  flex: 1;
+}
+.subform {
+  padding: 10px 0;
+}
+
+#staged {
+  overflow-wrap: anywhere;
+}
+.reader {
+  container-type: inline-size;
+}
+#panel {
+  margin-top: 20px;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#panel > div {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+#panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+.task-path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.task-path strong {
+  flex: none;
+  color: #344157;
+}
+.task-path span {
+  overflow-wrap: anywhere;
+}
+.task-column > div + div {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.task-path button {
+  border: none;
+  height: 24px;
+  padding: 2px;
+  color: var(--muted);
+}
+#panel .related button,
+.attachment button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-bottom: 5px;
+}
+#panel .timeline {
+  max-height: 430px;
+  overflow: auto;
+  margin-left: 0;
+  padding-left: 26px;
+  border: 0;
+  background: linear-gradient(#dce5ff, #dce5ff) 7px 0/2px 100% no-repeat;
+}
+#panel .moment:before {
+  left: -24px;
+}
+#panel .record {
+  padding: 8px 0;
+}
+#panel .children .record,
+#panel .attachment {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+#panel .children .record span,
+#panel .attachment button:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  justify-content: flex-start;
+}
+#panel .children .record small,
+#panel .children .record button,
+#panel .attachment button:last-child {
+  white-space: nowrap;
+  flex: none;
+  padding: 4px 2px;
+}
+#panel .attachment button {
+  margin: 0;
+}
+button[data-act^="trash:"],
+button[data-act^="deleteFile:"] {
+  color: #bd4045;
+}
+#panel .drop {
+  padding: 9px;
+  font-size: 12px;
+}
+#panel .related p {
+  overflow-wrap: anywhere;
+}
+@container (min-width:630px) {
+  #panel {
+    grid-template-columns: minmax(0, 1.45fr) minmax(255px, 1fr);
+  }
+  .builds {
+    grid-column: 1/-1;
+  }
+}
+.facets {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.facets select {
+  max-width: 200px;
+  font-size: 13px;
+}
+.facets button {
+  border: none;
+  color: #647188;
+}
+.facets + .split {
+  margin-top: 14px;
+}
+.phase,
+select.status,
+.lane .heading small {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.lane .heading strong {
+  color: var(--tone);
+}
+.lane .heading strong:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+article.finished,
+.rail .finished {
+  filter: saturate(0.43);
+  color: #717b8c;
+}
+article.finished {
+  background: #f9fafb;
+  box-shadow: none;
+}
+.finished h3,
+.finished strong {
+  text-decoration: line-through;
+  text-decoration-color: #adb6c3;
+}
+.finished:hover,
+.rail .finished.selected {
+  filter: none;
+}
+.reader:has(.status[data-status]) .phase {
+  font-size: 12px;
+}
+#folders {
+  margin: 16px 0;
+  color: #536078;
+  font-size: 13px;
+}
+#folders .line {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+#folders span,
+#folders input {
+  flex: 1;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+#folders button {
+  padding: 5px 8px;
+  font-size: 13px;
+  height: 32px;
+}
+#folders small {
+  color: var(--blue);
+}
+.manage button[data-act^="switch:"] {
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+.taskProps {
+  padding: 0;
+}
+.taskProps .taskActions {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+.taskProps .taskTags {
+  margin: 2px 0;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.taskProps .taskTitle {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+  border-color: transparent;
+  margin: 4px 0 5px;
+  padding: 5px 0;
+}
+.taskProps .taskTitle:hover {
+  background: #f6f8fb;
+}
+
+.attributes,
+.schedule,
+.metrics,
+.attributes label,
+.schedule label,
+.percentBox {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  color: #69778e;
+  font-size: 12px;
+}
+.attributes,
+.schedule,
+.metrics {
+  flex-wrap: wrap;
+  gap: 3px 9px;
+}
+.schedule {
+  display: contents;
+}
+.attributes svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.attributes select,
+.schedule input {
+  border: 0;
+  box-shadow: none;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: 26px;
+  font-size: 12px;
+  padding: 2px;
+  border-radius: 5px;
+}
+.attributes select {
+  padding-right: 19px;
+  background-position: right 2px center;
+  background-size: 13px;
+  max-width: min(180px, 60cqw);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-color: transparent;
+  field-sizing: content;
+}
+.attributes select.status {
+  color: var(--tone);
+  font-weight: 600;
+}
+.schedule .percentBox input {
+  width: 30px;
+  text-align: right;
+  appearance: textfield;
+}
+.percentBox input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.attributes select:is(:hover, :focus),
+.schedule input:is(:hover, :focus) {
+  background-color: #eff4ff;
+}
+.taskProps .line button {
+  border: none;
+  padding: 6px;
+  height: 30px;
+  background: transparent;
+  color: #66758c;
+}
+.taskProps button:hover {
+  background: #eef3ff;
+  color: var(--blue);
+}
+.taskBody {
+  border-top: 1px solid var(--line);
+  margin: 10px 0;
+}
+.taskTools[hidden] {
+  display: none;
+}
+.taskBody .formatbar {
+  position: static;
+}
+.taskBody .tiptap {
+  min-height: 120px;
+}
+#live[tabindex] {
+  padding: 12px 0;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+#live[tabindex]:hover small {
+  color: var(--blue);
+}
+#live[tabindex] > :first-child {
+  margin-top: 0;
+}
+#live[tabindex] > :last-child {
+  margin-bottom: 0;
+}
+.inlineSave {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: flex-end;
+  background: #f3f6ff;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.quickCreate {
+  max-width: 640px;
+  margin-bottom: 18px;
+}
+.taskBody {
+  position: relative;
+}
+#editDescription {
+  position: absolute;
+  right: 0;
+  top: 7px;
+  color: #64748b;
+  padding: 6px;
+  border: 0;
+}
+#live[tabindex] {
+  padding-right: 38px;
+}
+.taskBody textarea {
+  min-height: 160px;
+  font: 14px/1.6 monospace;
+  border: 0;
+  padding: 12px 0;
+}
+.taskTools [aria-pressed="true"] {
+  color: var(--blue);
+  background: #edf3ff;
+}
+.record :is(span, small)[data-act] {
+  cursor: text;
+  border-radius: 4px;
+}
+.record :is(span, small)[data-act]:hover {
+  background: #eff4ff;
+}
+#panel .children .editingSub {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.editingSub textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  resize: none;
+  padding: 5px;
+  font: inherit;
+}
+.subAttrs {
+  order: 4;
+  flex-basis: 100%;
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.subAttrs :is(select, input) {
+  width: auto;
+  min-width: 0;
+  font-size: 12px;
+  padding-block: 4px;
+}
+.children .record + .line:has(#newTask) {
+  margin-top: 10px;
+}

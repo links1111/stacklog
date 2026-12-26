@@ -1,0 +1,15 @@
+{
+  "scripts":{"build":"esbuild editor.js --bundle --minify --outfile=web/writer.js"},
+  "dependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "esbuild": "^0.28.2",
+    "lucide": "^0.468.0",
+    "markdown-it": "^14.3.4",
+    "prettier": "^3.10.3",
+    "sortablejs": "^1.15.7"
+  }
+}

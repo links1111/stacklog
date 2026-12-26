@@ -1,0 +1,254 @@
+aside label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+aside label button {
+  width: auto;
+  padding: 0;
+  min-height: 20px;
+  height: 20px;
+}
+#view {
+  grid-template-columns: repeat(var(--cols), minmax(232px, 1fr));
+}
+.heading[data-col] {
+  cursor: grab;
+}
+.heading strong,
+.projects button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  color: #4665a2;
+  background: #eff4ff;
+  border: none;
+  padding: 4px;
+  font-size: 12px;
+  max-width: 115px;
+}
+.manage {
+  padding: 20px 30px;
+}
+.manage .line {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.manage input,
+.reader input {
+  flex: 1;
+}
+.split {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(212px, 26%) minmax(0, 1fr);
+}
+.rail {
+  padding: 20px 16px 20px 0;
+  border-right: 1px solid var(--line);
+  height: calc(100dvh - 170px);
+  overflow: auto;
+}
+.rail input {
+  width: 100%;
+  margin-bottom: 14px;
+}
+.rail button {
+  border: 0;
+  justify-content: start;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-bottom: 4px;
+}
+.row {
+  display: grid;
+  gap: 5px;
+  padding: 13px;
+}
+.rail .selected,
+.tabs .chosen {
+  color: var(--blue);
+  background: #edf3ff;
+}
+.reader {
+  padding: 24px 0 36px 28px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.reader h2 {
+  margin: 18px 0 6px;
+  font-size: 23px;
+}
+.reader .line,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.reader .line button,
+.reader #panel > button {
+  font-size: 13px;
+  white-space: normal;
+  height: auto;
+}
+.reader .line button,
+.tabs button {
+  padding: 6px 9px;
+}
+.reader dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  padding: 16px 0;
+}
+.reader dl:empty {
+  display: none;
+}
+dt {
+  font-size: 12px;
+  color: #798399;
+}
+dd {
+  margin: 5px 0 0;
+}
+blockquote {
+  margin: 15px 0;
+  padding: 10px 16px;
+  border-left: 3px solid #3669ee;
+  background: #f4f8ff;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 10px;
+  margin-bottom: 20px;
+}
+.tabs button {
+  border: none;
+  font-size: 13px;
+  color: #65738b;
+}
+.record {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.done {
+  text-decoration: line-through;
+  color: #8290a4;
+}
+.prose {
+  line-height: 1.85;
+  overflow: auto;
+}
+.prose p {
+  font-size: 15px;
+  color: #38465a;
+  margin: 12px 0;
+}
+.prose h1 {
+  margin: 26px 0 14px;
+}
+.prose code {
+  background: #f2f5fa;
+  padding: 3px;
+}
+.prose td,
+.prose th {
+  border: 1px solid #dce1ec;
+  padding: 7px 12px;
+}
+.prose table {
+  border-collapse: collapse;
+}
+.prose img {
+  max-width: 100%;
+}
+#markdown {
+  min-height: 40vh;
+  font: 14px/1.7 monospace;
+}
+#preview pre {
+  background: #182332;
+  color: #d5e6fa;
+  max-height: 52vh;
+  font: 13px/1.7 monospace;
+  tab-size: 4;
+}
+.editor {
+  max-width: 950px;
+  margin: auto;
+}
+.editor textarea {
+  min-height: 155px;
+}
+.links {
+  max-height: 190px;
+  overflow: auto;
+}
+.links label {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 740px) {
+  .split {
+    display: block;
+  }
+  .rail {
+    height: auto;
+    max-height: 210px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .reader {
+    padding: 16px 0;
+  }
+  .title {
+    flex-wrap: wrap;
+  }
+  #view {
+    grid-template-columns: repeat(var(--cols), 82vw);
+  }
+  .editor {
+    padding: 0;
+  }
+  header > span,
+  header > svg {
+    display: none;
+  }
+  header button:nth-last-child(2) {
+    font-size: 13px;
+    gap: 4px;
+  }
+  header button[data-act="space"] {
+    font-size: 0;
+  }
+}
+.todo {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.todo input[name="title"],
+.taskName {
+  flex: 1;
+  min-width: 125px;
+}
+.todo button:not(.primary) {
+  border: 0;
+  justify-content: flex-start;
+  white-space: normal;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+.todo input[type="date"] {
+  width: 150px;
+}
+.reader .line input {
+  min-width: 130px;
+}

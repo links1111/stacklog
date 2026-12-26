@@ -1,0 +1,348 @@
+[hidden] {
+  display: none !important;
+}
+#view {
+  grid-template-columns: repeat(var(--cols), minmax(257px, 1fr)) 180px;
+  scrollbar-width: thin;
+  scrollbar-color: #ccd4e4 transparent;
+  padding-bottom: 12px;
+}
+#view:has(.list) {
+  display: block;
+}
+.lane {
+  min-width: 0;
+}
+.stack {
+  min-height: 20px;
+  display: flow-root;
+}
+.heading {
+  cursor: grab;
+  user-select: none;
+  gap: 5px;
+  padding: 0;
+}
+.heading > svg {
+  color: #9ea8ba;
+  width: 15px;
+}
+.heading small {
+  color: var(--accent);
+}
+.heading button,
+.shortcuts button,
+article .flag,
+.inlineName button,
+.proj button:last-child {
+  margin: 0;
+  padding: 4px;
+  background: none;
+  border: 0;
+  height: 27px;
+  min-height: 0;
+  width: 26px;
+  flex: none;
+}
+.heading button:hover,
+.shortcuts button:hover,
+.inlineName button:hover,
+.proj button:last-child:hover {
+  background: #e5ebfa;
+  color: #2458e5;
+}
+.proj,
+.shortcuts,
+.inlineName,
+.swatches {
+  display: flex;
+  align-items: center;
+}
+.proj button:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.proj button:last-child {
+  color: #838fa6;
+}
+.inlineName {
+  padding: 4px;
+  background: white;
+  gap: 1px;
+  border: 1px solid var(--blue);
+  border-radius: 7px;
+  width: 100%;
+}
+.inlineName input {
+  width: 0;
+  flex: 1;
+  border: 0;
+  outline: none;
+  padding: 6px;
+}
+.endLane button[data-act="addCol"] {
+  width: 100%;
+  background: #f6f8fb;
+  color: #617086;
+  border: 1px dashed #c8d0dc;
+  height: 49px;
+}
+.ghost {
+  opacity: 0.37;
+  outline: 2px dashed #7396ff;
+}
+article {
+  padding: 14px 13px;
+  cursor: grab;
+}
+article h3 {
+  cursor: pointer;
+  margin-top: 9px;
+}
+article .line {
+  gap: 5px;
+}
+.shortcut button,
+.shortcuts button {
+  color: #8995ab;
+  width: 23px;
+}
+.shortcut svg,
+.shortcuts svg {
+  width: 15px;
+}
+article footer button,
+.tagrow {
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-start;
+  margin: 7px 0;
+}
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 2px 7px;
+  color: color-mix(in srgb, var(--ink), black 15%);
+  background: color-mix(in srgb, var(--ink) 11%, white);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.flyout,
+select::picker(select) {
+  border-radius: 9px;
+  border: 1px solid #dee4ed;
+  background: white;
+  box-shadow: 0 8px 32px #152b511f;
+  padding: 6px;
+}
+.flyout {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 156px;
+  max-height: 80vh;
+  max-width: 94vw;
+  overflow: auto;
+  color: #24314b;
+  background: white;
+  border: 1px solid #dee4ed;
+  border-radius: 9px;
+  padding: 7px;
+  box-shadow: 0 8px 32px #152b511f;
+}
+.flyout > button,
+.flyout .taglist button {
+  border: 0;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
+}
+.flyout strong {
+  display: block;
+  padding: 8px;
+}
+.flyout form {
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+.flyout .danger,
+.flyout [data-act^="remove"] {
+  color: #d84045;
+}
+.flyout .taglist {
+  max-height: 210px;
+  overflow: auto;
+}
+.flyout .taglist button:last-child {
+  width: 30px;
+  padding: 4px;
+}
+.swatches {
+  gap: 7px;
+  margin: 13px 0;
+}
+.swatches input {
+  appearance: none;
+  background: var(--ink);
+  width: 21px;
+  height: 21px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+.swatches input:checked {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.prefs {
+  max-width: 820px;
+  margin: auto;
+  padding: 0 0 45px;
+}
+.prefs h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  margin: 30px 0 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.prefs p {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.prefs label {
+  color: #344157;
+}
+.prefs .line {
+  display: flex;
+}
+.prefs input[type="checkbox"] {
+  appearance: auto;
+  accent-color: #3464ec;
+}
+.prefs .grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+#payload {
+  min-height: 45vh;
+}
+select {
+  border-color: #dce3ee;
+  color: #3f4b63;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+  max-width: 100%;
+}
+select:hover {
+  border-color: #9bb3ed;
+}
+select:focus-visible {
+  outline: 2px solid #acc0ff;
+}
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    align-items: center;
+    gap: 10px;
+  }
+  select::picker-icon {
+    content: "";
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    margin: -3px 4px 0;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    opacity: 0.75;
+  }
+  select::picker(select) {
+    margin-block: 4px;
+    min-width: 145px;
+    max-height: min(48vh, 380px);
+  }
+  option {
+    padding: 9px 13px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #425069;
+  }
+  option:checked {
+    background: #edf3ff;
+    color: #275add;
+  }
+  option:hover,
+  option:focus {
+    background: #f0f3f9;
+  }
+}
+@media (max-width: 740px) {
+  #view {
+    grid-template-columns: repeat(var(--cols), 82vw) 65vw;
+  }
+  .endLane {
+    scroll-snap-align: end;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools select {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .prefs .title {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 10px 0;
+  }
+}
+.proj b {
+  cursor: grab;
+  outline: 5px solid transparent;
+}
+.proj button:first-child {
+  touch-action: pan-y;
+}
+.prefs select {
+  justify-content: space-between;
+}
+.prefs .title {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding-block: 14px;
+  z-index: 1;
+}
+article footer {
+  flex-wrap: wrap;
+}
+article footer button.urgent {
+  color: #dc414d;
+}
+.list article {
+  grid-template-columns: 215px minmax(150px, 1fr) 230px;
+}
+.inlineName button {
+  justify-content: center;
+}
+.flyout [data-archive] {
+  color: #bd5237;
+}
